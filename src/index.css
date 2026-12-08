@@ -1,0 +1,55 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-family: 'Plus Jakarta Sans', Inter, system-ui, sans-serif;
+  }
+
+  body {
+    @apply bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100;
+  }
+}
+
+@layer utilities {
+  .glass-panel {
+    @apply bg-white/80 dark:bg-slate-900/80 backdrop-blur-xl border border-slate-200/70 dark:border-slate-800/70;
+  }
+
+  .gradient-hero {
+    background: radial-gradient(circle at top right, rgba(51, 102, 255, 0.16), transparent 45%),
+      radial-gradient(circle at bottom left, rgba(16, 185, 129, 0.12), transparent 40%),
+      linear-gradient(135deg, #f8fafc 0%, #eef4ff 50%, #f1f5f9 100%);
+  }
+
+  .dark .gradient-hero {
+    background: radial-gradient(circle at top right, rgba(51, 102, 255, 0.22), transparent 45%),
+      radial-gradient(circle at bottom left, rgba(16, 185, 129, 0.14), transparent 40%),
+      linear-gradient(135deg, #020617 0%, #0b1228 50%, #0f172a 100%);
+  }
+
+  .card-hover {
+    @apply transition-all duration-300 hover:-translate-y-1 hover:shadow-xl hover:shadow-brand-500/10 dark:hover:shadow-brand-500/5;
+  }
+}
+
+/* Custom sleek scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(148, 163, 184, 0.45);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(100, 116, 139, 0.7);
+}
